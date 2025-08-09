@@ -1,0 +1,23 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "posts"
+    label: "Publicaties"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - {label: "Titel", name: "title", widget: "string"}
+      - {label: "Datum", name: "date", widget: "datetime", format: "YYYY-MM-DD"}
+      - {label: "Type", name: "type", widget: "select", options: ["Artikel","Interview"]}
+      - {label: "Tags", name: "tags", widget: "list", default: []}
+      - {label: "Samenvatting", name: "excerpt", widget: "text"}
+      - {label: "Body", name: "body", widget: "markdown"}
